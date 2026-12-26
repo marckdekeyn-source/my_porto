@@ -101,8 +101,7 @@
         "OWASP ZAP",
         "SSL Server Test",
         "NIST SP 800-30"
-      ],
-      "report_pdf": "docs/vulnerability-assessment-report.pdf"
+      ]
     },
     {
       "id": 1,
