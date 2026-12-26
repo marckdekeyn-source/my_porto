@@ -12,7 +12,7 @@
             <h2 class="hero-role anim-up" style="font-family: 'Syne'; font-weight: 600;">
                 <span id="heroTypewriter"></span><span class="hero-cursor"></span>
             </h2>
-            <p class="hero-desc anim-up">Cyber Security student with hands-on experience in Vulnerability Assessment &amp; Penetration Testing (VAPT), Web Application Security Testing, Malware Analysis, and Digital Forensics. Passionate about Offensive Security and continuously improving practical skills through cybersecurity labs, projects, and Capture The Flag (CTF) challenges.</p>
+            <div class="term anim-up"><div class="term-bar">$ cat about_me.txt</div><p>{{ profile.about }}</p></div>
             
             <div class="hero-actions anim-up">
                 <a href="#work" class="btn-primary magnetic">Explore Works</a>
@@ -21,27 +21,19 @@
         </div>
         
         <div class="hero-img-box anim-fade">
-            <div class="img-frame lightbox-trigger" data-lightbox-src="{{ url_for('static', filename='image/Profil.png') }}" data-lightbox-caption="{{ profile.name }}">
-                <img src="{{ url_for('static', filename='image/Profil.png') }}" alt="{{ profile.name }}" class="hero-img">
+            <div class="img-frame lightbox-trigger" data-lightbox-src="{{ url_for('static', filename='image/Profil.webp') }}" data-lightbox-caption="{{ profile.name }}">
+                <img src="{{ url_for('static', filename='image/Profil.webp') }}" alt="{{ profile.name }}" class="hero-img" width="720" height="900" decoding="async">
             </div>
         </div>
     </div>
 </section>
 
-<section class="section-padding" id="expertise">
-    <div class="container about-grid">
-        <div class="content-column">
-            <div class="section-header reveal">
-                <span class="section-num">01</span>
-                <h2 class="section-title">Skill & Tools</h2>
-            </div>
-            <div class="skills-container reveal">
-                {% for skill in skills %}
-                <span class="skill-tag">{{ skill }}</span>
-                {% endfor %}
-            </div>
-        </div>
-        
+<section class="section-padding" id="tech"><div class="container">
+<div class="section-header reveal"><span class="section-num">01</span><h2 class="section-title">Tech Stack</h2><span class="tech-count">{{ tech_stack.values()|map("length")|sum }} technologies</span></div>
+{% for group, tools in tech_stack.items() %}<h3 class="tech-group">{{ group }}</h3><div class="tech-grid">
+{% for x in tools %}<div class="tech-item{% if x.name in ['Burp Suite','OWASP ZAP','Nmap','Wireshark'] %} main{% endif %}" style="--d:-{{ loop.index0 * 0.7 }}s" tabindex="0" title="{{ x.desc }}">{% if x.icon %}<img src="/static/image/tech/{{ x.icon }}.svg" alt="" width="36" height="36" loading="lazy" decoding="async">{% else %}<i class="fa-solid {{ x.fa }}"></i>{% endif %}<span>{{ x.name }}</span></div>{% endfor %}
+</div>{% endfor %}</div></section>
+<section class="section-padding" id="expertise"><div class="container">
         <div class="content-column">
             <div class="section-header reveal">
                 <span class="section-num">02</span>
@@ -65,14 +57,15 @@
         <div class="content-column">
             <div class="section-header reveal">
                 <span class="section-num">03</span>
-                <h2 class="section-title">Experience</h2>
+                <h2 class="section-title">Professional Experience</h2>
             </div>
             <div class="experience-list">
                 {% for exp in experience %}
                 <div class="clean-card timeline-card reveal-left" data-reveal-delay="{{ loop.index0 * 0.1 }}">
                     <div class="timeline-year">{{ exp.year }}</div>
                     <h3 class="card-title">{{ exp.role }}</h3>
-                    <p class="card-desc">{{ exp.company }}</p>
+                    <p class="exp-co">{{ exp.company }}</p>
+                    <p class="card-desc">{{ exp.desc }}</p>
                 </div>
                 {% endfor %}
             </div>
@@ -113,22 +106,23 @@
             <button class="filter-btn" data-filter="Automation">Automation</button>
             <button class="filter-btn" data-filter="Web Development">Web Development</button>
             <button class="filter-btn" data-filter="E-Commerce">E-Commerce</button>
-            <button class="filter-btn" data-filter="Game Development">Game Development</button>
+            
         </div>
         
         <div class="projects-grid">
             {% for project in projects %}
-            <div class="project-card work-item reveal-zoom" data-reveal-delay="{{ loop.index0 * 0.08 }}" data-category="{{ project.category }}">
+            <div class="project-card work-item reveal-zoom{% if project.featured %} featured{% endif %}" data-reveal-delay="{{ loop.index0 * 0.08 }}" data-category="{{ project.category }}">
                 <div class="project-thumb">
                     <span class="project-badge">{{ project.category }}</span>
                     <span class="project-year">{{ project.year }}</span>
                     {% if project.image %}
-                    <img src="{{ project.image | urlencode }}" alt="{{ project.title }}" class="project-img" loading="lazy">
+                    <img width="900" height="600" decoding="async" src="{{ project.image }}" alt="{{ project.title }}" class="project-img" loading="lazy">
                     {% elif project.icon %}
                     <i class="fa-solid {{ project.icon }}"></i>
                     {% endif %}
                 </div>
                 <div class="project-body">
+                    {% if project.featured %}<span class="feat">★ Featured Project</span>{% endif %}
                     <h3 class="project-title">{{ project.title }}</h3>
                     <p class="project-desc">{{ project.description }}</p>
                     <div class="project-tech">
@@ -137,6 +131,8 @@
                         {% endfor %}
                     </div>
                     <div class="project-actions">
+<a href="/project/{{ project.id }}" class="project-btn primary">Details</a>
+{% if project.report_pdf %}<a href="/report/{{ project.id }}" class="project-btn primary"><i class="fa-solid fa-file-pdf"></i> View Project Report (PDF)</a>{% endif %}
                         {% if project.github_link %}
                         <a href="{{ project.github_link }}" target="_blank" class="project-btn primary magnetic"><i class="fa-brands fa-github"></i> GitHub</a>
                         {% endif %}
@@ -156,18 +152,23 @@
     </div>
 </section>
 
+<section class="section-padding" id="training"><div class="container">
+<div class="section-header reveal"><span class="section-num">06</span><h2 class="section-title">Training &amp; Professional Development</h2></div>
+<div class="train-grid">{% for t in training %}<div class="clean-card reveal"><div class="timeline-year">{{ t.year }} • {{ t.by }}</div><h3 class="card-title">{{ t.name }}</h3><p class="card-desc">{{ t.desc }}</p></div>{% endfor %}</div></div></section>
+
 <section class="section-padding" id="certificates">
     <div class="container">
         <div class="section-header reveal">
-            <span class="section-num">06</span>
-            <h2 class="section-title">Certifications &amp; Awards</h2>
+            <span class="section-num">07</span>
+            <h2 class="section-title">Certifications &amp; Achievements</h2>
         </div>
         
+        <div class="filter-container">{% for k, l in [('professional','Professional Certifications'),('training','Training & Technical Development'),('competition','Competitions & CTF')] %}<button type="button" class="cert-filter{% if loop.first %} active{% endif %}" data-group="{{ k }}">{{ l }}</button>{% endfor %}</div>
         <div class="cert-grid">
             {% for cert in certificates %}
-            <div class="cert-card reveal-zoom" data-reveal-delay="{{ loop.index0 * 0.08 }}">
+            <div class="cert-card reveal{% if cert.group != 'professional' %} is-hidden{% endif %}" data-group="{{ cert.group }}" data-reveal-delay="{{ loop.index0 * 0.08 }}">
                 <div class="cert-img-container lightbox-trigger" data-lightbox-src="{{ cert.image }}" data-lightbox-caption="{{ cert.title }} — {{ cert.year }} • {{ cert.issuer }}">
-                    <img src="{{ cert.image }}" alt="{{ cert.title }}">
+                    <img src="{{ cert.thumb }}" alt="{{ cert.title }}" width="{{ cert.w }}" height="{{ cert.h }}" loading="lazy" decoding="async">
                     <span class="cert-view-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                     </span>
@@ -204,17 +205,22 @@
             <a href="mailto:{{ profile.email }}" class="btn-primary magnetic" style="display: inline-block; margin-top: 10px;">Say Hello</a>
         </div>
         <div class="content-column reveal-right">
-            <div class="time-widget-box">
+            <div class="time-widget-box lt">
                 <div class="widget-header">
                     <span class="widget-label"><i class="fa-regular fa-clock"></i> LOCAL TIME</span>
-                    <span class="widget-location">Indonesia</span>
+                    <span class="widget-location lt-zone">WIB · UTC+7</span>
                 </div>
-                <div class="time-display" id="localTime">00:00:00</div>
-                <p class="widget-desc">I usually respond within 24 hours.</p>
-                
-                <div class="direct-contact">
-                    <a href="{{ profile.linkedin }}" target="_blank">LinkedIn <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="{{ profile.github }}" target="_blank">GitHub <i class="fa-solid fa-arrow-right"></i></a>
+                <div class="lt-main">
+                    <div>
+                        <div class="time-display" id="localTime">00:00</div>
+                        <p class="widget-desc">I usually respond within 24 hours.</p>
+                    </div>
+                    <div class="lt-ring"><i class="fa-solid fa-paper-plane"></i></div>
+                </div>
+                <div class="lt-links">
+                    <a href="{{ profile.linkedin }}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                    <a href="{{ profile.github }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="{{ profile.medium }}" target="_blank" rel="noopener" class="lt-medium"><i class="fa-brands fa-medium"></i> Medium</a>
                 </div>
             </div>
         </div>

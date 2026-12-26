@@ -5,42 +5,105 @@
     "email": "marckdekeyn@gmail.com",
     "github": "https://github.com/marckdekeyn-source",
     "linkedin": "https://www.linkedin.com/in/markus-kapitan-de-ornay-7411a7354",
-    "resume_link": "https://drive.google.com/file/d/1JerzmI4hdiN5xx4b9GcXTyGbbnD_jaRu/view?usp=sharing",
-    "about": "I am a Cyber Security student at Universitas Amikom Yogyakarta with a strong passion for Offensive Security. My interests include Vulnerability Assessment & Penetration Testing (VAPT), Web Application Security Testing, Malware Analysis, Digital Forensics, and Capture The Flag (CTF). I continuously improve my practical skills through cybersecurity bootcamps, hands-on laboratories, personal security projects, and real-world practice."
+    "resume_link": "https://drive.google.com/file/d/1eJYQ8UyC1FnoH1sQJEc9DLXLfeIVIFlC/view?usp=sharing",
+    "about": "Cyber Security student with practical experience in Vulnerability Assessment and Penetration Testing (VAPT), particularly in web application security testing. Experienced in conducting black-box security assessments using OWASP WSTG, identifying vulnerabilities, validating findings, and evaluating security risks. Also familiar with digital forensics and malware analysis through independent projects and hands-on learning. Passionate about Offensive Security and continuously developing technical skills through practical projects, cybersecurity labs, and Capture The Flag (CTF) challenges.",
+    "medium": "https://medium.com/@marckdekeyn"
   },
-  "skills": [
-    "Cisco Packet Tracer",
-    "Burp Suite",
-    "Linux",
-    "OWASP ZAP",
-    "Autopsy",
-    "Nmap",
-    "Wireshark"
-  ],
   "education": [
-    { "year": "2023 – Present", "degree": "Cyber Security Student", "school": "Universitas Amikom Yogyakarta" },
-    { "year": "2020 – 2023", "degree": "TKJ", "school": "SMKN 1 Larantuka" },
-    { "year": "2017 – 2020", "degree": "", "school": "SMPN 1 Larantuka" },
-    { "year": "2011 – 2017", "degree": "", "school": "SD Inpress Pohon Bao" }
+    {
+      "year": "2023 – Present",
+      "degree": "Cyber Security Student",
+      "school": "Universitas Amikom Yogyakarta"
+    },
+    {
+      "year": "2020 – 2023",
+      "degree": "TKJ",
+      "school": "SMKN 1 Larantuka"
+    },
+    {
+      "year": "2017 – 2020",
+      "degree": "",
+      "school": "SMPN 1 Larantuka"
+    },
+    {
+      "year": "2011 – 2017",
+      "degree": "",
+      "school": "SD Inpress Pohon Bao"
+    }
   ],
   "experience": [
     {
-      "year": "2026",
-      "role": "Cyber Sentinel Secure Bootcamp",
-      "company": "Focus: Penetration Testing · Web Penetration Testing · Security Fundamentals"
+      "year": "Agustus – Desember 2026",
+      "role": "Junior Cyber Security Engineer (Penetration Tester – Red Team)",
+      "company": "PT Vinix Seven Aurum (VINIX7)",
+      "desc": "Joined the VINIX7 cybersecurity internship with a focus on penetration testing and security assessment, performing black-box testing of web applications based on the OWASP WSTG. A main assignment was testing the Kulltura web application, where I completed 29 WSTG test cases and identified 9 vulnerabilities, validated Proofs of Concept, assessed risk with CVSS, and prepared remediation recommendations and the test report."
     },
     {
-      "year": "2025",
-      "role": "Cyber Security Bootcamp",
-      "company": "Hackpoint — Web Penetration Testing · OWASP Top 10 · DVWA"
-    },
-    {
-      "year": "2025",
-      "role": "Cyber Security Bootcamp",
-      "company": "IDNetworkers — Linux · Networking Security · Security Fundamentals"
+      "year": "Juli – Oktober 2022",
+      "role": "Network Technician Intern",
+      "company": "Telkom Indonesia",
+      "desc": "Worked in computer networking, taking part in network installation and maintenance, cable laying and RJ45 crimping, Wi-Fi device configuration, routing, and network troubleshooting."
     }
   ],
   "projects": [
+    {
+      "id": 10,
+      "featured": true,
+      "title": "Kulltura – Web Application Penetration Testing",
+      "category": "Penetration Testing",
+      "year": "2026",
+      "icon": "fa-shield-halved",
+      "github_link": null,
+      "role": "Junior Penetration Tester · PT Vinix Seven Aurum (VINIX7)",
+      "method": "OWASP WSTG · Black-Box Testing",
+      "description": "Black-box penetration test of the Kulltura web application during the VINIX7 cybersecurity internship, following the OWASP Web Security Testing Guide.",
+      "details": "Conducted a black-box penetration testing assessment of the Kulltura web application during the VINIX7 cybersecurity internship program. The assessment followed the OWASP Web Security Testing Guide (WSTG) to identify security weaknesses, validate vulnerabilities, and evaluate potential risks.\n\nPersonally completed 29 WSTG test cases and identified 9 security vulnerabilities as part of a team assessment that covered 70 test cases and identified 12 vulnerabilities in total. Activities included Proof of Concept (PoC) validation, CVSS-based risk assessment, and preparation of remediation recommendations and the final penetration testing report.",
+      "tech": [
+        "Burp Suite",
+        "OWASP ZAP",
+        "Nmap",
+        "Wireshark",
+        "OWASP WSTG",
+        "CVSS"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Web Application Security Assessment | Vulnerability Analysis",
+      "category": "Penetration Testing",
+      "year": "2026",
+      "icon": "fa-user-secret",
+      "github_link": null,
+      "live_demo": null,
+      "description": "University midterm project: security testing of a web-based bakery ordering application, with 7 findings rated Medium to Critical.",
+      "details": "Midterm project for the Web Systems & Security course. Tested a web-based bakery ordering application and documented 7 findings rated Medium to Critical, covering security headers, information disclosure, brute-force protection, input validation, access control, database backup exposure, and directory listing. Each finding includes impact analysis and remediation recommendations.",
+      "tech": [
+        "Python",
+        "Manual Testing",
+        "SecurityHeaders",
+        "CVSS"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Vulnerability Assessment",
+      "category": "Cybersecurity",
+      "year": "2026",
+      "icon": "fa-magnifying-glass-chart",
+      "github_link": null,
+      "live_demo": null,
+      "description": "University final project (team of 3): black-box vulnerability assessment of a cloud-hosted web application using NIST SP 800-30.",
+      "details": "Final project for the System Vulnerability Assessment course, completed in a team of three. Performed a non-destructive black-box assessment of a web application hosted on Azure App Service. OWASP ZAP reported 19 alerts at Low and Medium risk, mostly security misconfigurations. Risks were rated using NIST SP 800-30 with mitigation recommendations.",
+      "tech": [
+        "WhatWeb",
+        "Nmap",
+        "Nikto",
+        "OWASP ZAP",
+        "SSL Server Test",
+        "NIST SP 800-30"
+      ],
+      "report_pdf": "docs/vulnerability-assessment-report.pdf"
+    },
     {
       "id": 1,
       "title": "MotoGP Automation",
@@ -49,7 +112,12 @@
       "github_link": "https://github.com/marckdekeyn-source/MotoGP-Automation",
       "live_demo": null,
       "description": "Python-based automation testing framework using Selenium to automatically test the MotoGP website, built with a clean, easy-to-extend project structure.",
-      "tech": ["Python", "Selenium", "Pytest", "Automation Testing"],
+      "tech": [
+        "Python",
+        "Selenium",
+        "Pytest",
+        "Automation Testing"
+      ],
       "icon": "fa-robot"
     },
     {
@@ -60,8 +128,15 @@
       "github_link": "https://github.com/marckdekeyn-source/HeaderGuard",
       "live_demo": null,
       "description": "A website security header analyzer that inspects a site's HTTP security headers, flags misconfigurations, and provides recommendations based on modern security best practices.",
-      "tech": ["Python", "FastAPI", "JavaScript", "HTML", "CSS", "Cybersecurity"],
-      "image": "/static/image/HeaderGuard.png"
+      "tech": [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Cybersecurity"
+      ],
+      "image": "/static/image/HeaderGuard.webp"
     },
     {
       "id": 3,
@@ -71,7 +146,14 @@
       "github_link": "https://github.com/LaOdhe16/HomeService",
       "live_demo": null,
       "description": "A home service booking website offering various household services through a web-based reservation system.",
-      "tech": ["Python", "Flask", "MySQL", "HTML", "CSS", "JavaScript"],
+      "tech": [
+        "Python",
+        "Flask",
+        "MySQL",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "icon": "fa-globe"
     },
     {
@@ -82,8 +164,15 @@
       "github_link": "https://github.com/marckdekeyn-source/MalRev-Reverse-Engineering",
       "live_demo": null,
       "description": "Reverse engineering and behavioral analysis documentation of a Linux ransomware sample (64-bit ELF), covering static & dynamic analysis, workflow, IOCs, encryption techniques, and YARA-based detection methods.",
-      "tech": ["Linux", "Ghidra", "GDB", "YARA", "Reverse Engineering", "Malware Analysis"],
-      "image": "/static/image/MalRev.png"
+      "tech": [
+        "Linux",
+        "Ghidra",
+        "GDB",
+        "YARA",
+        "Reverse Engineering",
+        "Malware Analysis"
+      ],
+      "image": "/static/image/MalRev.webp"
     },
     {
       "id": 5,
@@ -93,19 +182,12 @@
       "github_link": "https://github.com/marckdekeyn-source/YaraRule_MalRev_Detection",
       "live_demo": null,
       "description": "A custom YARA rule built from the findings of the MalRev reverse engineering project, designed to detect the analyzed Linux ransomware sample through signature-based detection of its indicators.",
-      "tech": ["YARA", "Cybersecurity", "Threat Detection"],
+      "tech": [
+        "YARA",
+        "Cybersecurity",
+        "Threat Detection"
+      ],
       "icon": "fa-virus"
-    },
-    {
-      "id": 6,
-      "title": "Flappy Bird v2.5",
-      "category": "Game Development",
-      "year": "2026",
-      "github_link": "https://github.com/marckdekeyn-source/Game-Flappy-Bird_version-2.5",
-      "live_demo": null,
-      "description": "A Flappy Bird remake built with Python and Pygame, featuring clean architecture, a modern UI, and a professional project structure.",
-      "tech": ["Python", "Pygame", "Game Development"],
-      "image": "/static/image/Logo_Flappy_Bird.png"
     },
     {
       "id": 7,
@@ -115,19 +197,17 @@
       "github_link": "https://github.com/marckdekeyn-source/ByteStore",
       "live_demo": null,
       "description": "An e-commerce website deployed on a real Ubuntu Server, covering full-stack web development alongside hands-on server, database, and Linux configuration.",
-      "tech": ["Ubuntu Server", "Linux", "Apache/Nginx", "MySQL", "PHP", "HTML", "CSS", "JavaScript"],
+      "tech": [
+        "Ubuntu Server",
+        "Linux",
+        "Apache/Nginx",
+        "MySQL",
+        "PHP",
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
       "icon": "fa-cart-shopping"
-    },
-    {
-      "id": 8,
-      "title": "BITE (Bug Inspection & Testing Engine)",
-      "category": "Penetration Testing",
-      "year": "2026",
-      "github_link": "https://github.com/marckdekeyn-source/BITE",
-      "live_demo": null,
-      "description": "A modular, Python-based penetration testing framework built for beginners with a professional project structure, designed to be easy to extend with new security testing modules. Built for educational purposes and authorized penetration testing only.",
-      "tech": ["Python", "Cybersecurity", "Penetration Testing", "CLI", "Modular Architecture"],
-      "image": "/static/image/Logo_BITE.png"
     },
     {
       "id": 9,
@@ -138,8 +218,17 @@
       "live_demo": null,
       "medium_link": "https://medium.com/@marckdekeyn/bandit-overthewire-b33fbffb4c55?sharedUserId=marckdekeyn",
       "description": "A storytelling-style cybersecurity writeup documenting my journey through OverTheWire Bandit from Level 0 to 33. Covering Linux fundamentals, SSH, file analysis, compression, networking, cron jobs, privilege escalation concepts, and problem-solving through hands-on challenges.",
-      "tech": ["Linux", "SSH", "Bash", "Cron Jobs", "Netcat", "OpenSSL", "CTF", "Writeup"],
-      "image": "/static/image/OverTheWire.png"
+      "tech": [
+        "Linux",
+        "SSH",
+        "Bash",
+        "Cron Jobs",
+        "Netcat",
+        "OpenSSL",
+        "CTF",
+        "Writeup"
+      ],
+      "image": "/static/image/OverTheWire.webp"
     }
   ],
   "certificates": [
@@ -148,91 +237,132 @@
       "title": "CCNA: Introduction to Networks",
       "issuer": "Cisco Networking Academy",
       "year": "2025",
-      "image": "/static/image/CCNA_Introduction.png"
+      "image": "/static/image/cert/CCNA_Introduction.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 379,
+      "thumb": "/static/image/cert/CCNA_Introduction-thumb.webp"
     },
     {
       "id": 2,
       "title": "CCNA: Enterprise Networking, Security, and Automation",
       "issuer": "Cisco Networking Academy",
       "year": "2025",
-      "image": "/static/image/CCNA_Enterprise.png"
+      "image": "/static/image/cert/CCNA_Enterprise.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 379,
+      "thumb": "/static/image/cert/CCNA_Enterprise-thumb.webp"
     },
     {
       "id": 3,
       "title": "CCNA: Switching, Routing, and Wireless Essentials",
       "issuer": "Cisco Networking Academy",
       "year": "2025",
-      "image": "/static/image/CCNA_Switching.png"
+      "image": "/static/image/cert/CCNA_Switching.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 379,
+      "thumb": "/static/image/cert/CCNA_Switching-thumb.webp"
     },
     {
       "id": 4,
       "title": "Ethical Hacker",
       "issuer": "Cisco Networking Academy",
       "year": "2026",
-      "image": "/static/image/Ethical_Hacker.png"
+      "image": "/static/image/cert/Ethical_Hacker.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 379,
+      "thumb": "/static/image/cert/Ethical_Hacker-thumb.webp"
     },
     {
       "id": 5,
       "title": "CTIGA",
       "issuer": "Red Team Leaders",
       "year": "2026",
-      "image": "/static/image/CTIGA.png"
+      "image": "/static/image/cert/CTIGA.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 433,
+      "thumb": "/static/image/cert/CTIGA-thumb.webp"
     },
     {
       "id": 6,
-      "title": "Cyber Security Bootcamp",
+      "title": "HackPoint Cyber Security Bootcamp",
       "issuer": "Hackpoint",
       "year": "2025",
-      "image": "/static/image/Hackpoint_Bootcamp.png"
+      "image": "/static/image/cert/Hackpoint_Bootcamp.webp",
+      "group": "training",
+      "w": 560,
+      "h": 317,
+      "thumb": "/static/image/cert/Hackpoint_Bootcamp-thumb.webp"
     },
     {
       "id": 7,
-      "title": "CTF Competition",
+      "title": "AMIKOM CTF 2025",
       "issuer": "Universitas Amikom Yogyakarta",
       "year": "2025",
-      "image": "/static/image/CTF_Amikom.png"
+      "image": "/static/image/cert/CTF_Amikom.webp",
+      "group": "competition",
+      "w": 560,
+      "h": 791,
+      "thumb": "/static/image/cert/CTF_Amikom-thumb.webp"
     },
     {
       "id": 8,
       "title": "Junior Ethical Hacker",
       "issuer": "X-code",
       "year": "2026",
-      "image": "/static/image/JEH.png"
+      "image": "/static/image/cert/JEH.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 386,
+      "thumb": "/static/image/cert/JEH-thumb.webp"
     },
     {
       "id": 9,
       "title": "Network Security",
       "issuer": "Cisco Networking Academy",
       "year": "2026",
-      "image": "/static/image/Network_Security.png"
+      "image": "/static/image/cert/Network_Security.webp",
+      "group": "professional",
+      "w": 560,
+      "h": 379,
+      "thumb": "/static/image/cert/Network_Security-thumb.webp"
     },
     {
       "id": 10,
-      "title": "CTF Competition",
+      "title": "Esport Kapolri Cup CTF 2026",
       "issuer": "Esport Kapolri Cup",
       "year": "2026",
-      "image": "/static/image/CTF_Polri.png"
+      "image": "/static/image/cert/CTF_Polri.webp",
+      "group": "competition",
+      "w": 560,
+      "h": 793,
+      "thumb": "/static/image/cert/CTF_Polri-thumb.webp"
     },
     {
       "id": 11,
-      "title": "Cyber Sentinel Secure Bootcamp",
+      "title": "Cyber Sentinel Secure Bootcamp Batch III",
       "issuer": "Cyber Sentinel Secure",
       "year": "2026",
-      "image": "/static/image/CSS.png"
+      "image": "/static/image/cert/CSS.webp",
+      "group": "training",
+      "w": 560,
+      "h": 396,
+      "thumb": "/static/image/cert/CSS-thumb.webp"
     },
     {
       "id": 12,
-      "title": "Networking Competition",
+      "title": "E-time Networking 2026",
       "issuer": "E-time",
       "year": "2026",
-      "image": "/static/image/Networking.png"
-    },
-    {
-      "id": 13,
-      "title": "CWL Certified Cyber Security Analyst (C3SA)",
-      "issuer": "CyberWarFare Labs",
-      "year": "2026",
-      "image": "/static/image/C3SA.png"
+      "image": "/static/image/cert/Networking.webp",
+      "group": "competition",
+      "w": 560,
+      "h": 396,
+      "thumb": "/static/image/cert/Networking-thumb.webp"
     }
   ],
   "services": [
@@ -242,19 +372,161 @@
       "icon": "fa-bug"
     },
     {
-      "title": "Digital Forensics & Malware Analysis",
-      "desc": "Conducting in-depth forensic investigations and analyzing malware to uncover threats, trace attacks, and support incident response.",
-      "icon": "fa-magnifying-glass"
-    },
-    {
       "title": "Networking",
       "desc": "Designing and analyzing network topologies, configuring devices, and implementing security controls across wired and wireless environments.",
       "icon": "fa-network-wired"
     }
   ],
   "stats": [
-    { "value": 9, "label": "Projects Delivered" },
-    { "value": 13, "label": "Certifications" },
-    { "value": 1, "label": "Years Experience" }
-  ]
+    {
+      "value": 10,
+      "label": "Projects Delivered"
+    },
+    {
+      "value": 12,
+      "label": "Certifications"
+    },
+    {
+      "value": 1,
+      "label": "Years Experience"
+    }
+  ],
+  "training": [
+    {
+      "name": "Cyber Sentinel Secure Bootcamp Batch III",
+      "by": "Cyber Sentinel Secure",
+      "year": "2026",
+      "desc": "Penetration testing, web penetration testing, and security fundamentals."
+    },
+    {
+      "name": "HackPoint Cyber Security Bootcamp",
+      "by": "HackPoint",
+      "year": "2025",
+      "desc": "Web penetration testing, OWASP Top 10, and DVWA."
+    },
+    {
+      "name": "IDNetworkers Cyber Security Bootcamp",
+      "by": "IDNetworkers",
+      "year": "2025",
+      "desc": "Linux, networking security, and security fundamentals."
+    }
+  ],
+  "tech_stack": {
+    "Web Application Security & Pentesting": [
+      {
+        "name": "Burp Suite",
+        "icon": "burpsuite",
+        "desc": "Web proxy testing",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "OWASP ZAP",
+        "icon": "zap",
+        "desc": "Web vulnerability scanning",
+        "fa": "fa-bolt"
+      },
+      {
+        "name": "Nmap",
+        "icon": null,
+        "desc": "Port and service discovery",
+        "fa": "fa-eye"
+      },
+      {
+        "name": "Nuclei",
+        "icon": null,
+        "desc": "Template-based scanning",
+        "fa": "fa-atom"
+      },
+      {
+        "name": "cURL",
+        "icon": "curl",
+        "desc": "HTTP requests",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "FFUF",
+        "icon": null,
+        "desc": "Web fuzzing",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "OWASP WSTG",
+        "icon": "owasp",
+        "desc": "Testing methodology",
+        "fa": "fa-terminal"
+      }
+    ],
+    "Network Security & Vulnerability Assessment": [
+      {
+        "name": "Wireshark",
+        "icon": "wireshark",
+        "desc": "Packet analysis",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "Cisco Packet Tracer",
+        "icon": "cisco",
+        "desc": "Network simulation",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "OpenVAS / GVM",
+        "icon": null,
+        "desc": "Vulnerability management",
+        "fa": "fa-shield-virus"
+      }
+    ],
+    "Digital Forensics & Malware Analysis": [
+      {
+        "name": "Autopsy",
+        "icon": null,
+        "desc": "Disk forensics",
+        "fa": "fa-magnifying-glass"
+      },
+      {
+        "name": "FTK Imager",
+        "icon": null,
+        "desc": "Forensic imaging",
+        "fa": "fa-hard-drive"
+      },
+      {
+        "name": "ExifTool",
+        "icon": null,
+        "desc": "Metadata analysis",
+        "fa": "fa-file-lines"
+      },
+      {
+        "name": "YARA",
+        "icon": null,
+        "desc": "Detection rules",
+        "fa": "fa-crosshairs"
+      },
+      {
+        "name": "Binary Ninja",
+        "icon": null,
+        "desc": "Reverse engineering",
+        "fa": "fa-user-ninja"
+      }
+    ],
+    "Operating Systems & Infrastructure": [
+      {
+        "name": "Ubuntu Server",
+        "icon": "ubuntu",
+        "desc": "Server OS",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "Ubuntu Desktop",
+        "icon": "ubuntu",
+        "desc": "Desktop OS",
+        "fa": "fa-terminal"
+      },
+      {
+        "name": "Kali Linux",
+        "icon": "kalilinux",
+        "desc": "Security distro",
+        "fa": "fa-terminal"
+      }
+    ]
+  }
 }

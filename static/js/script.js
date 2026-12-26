@@ -72,7 +72,7 @@ class TextScramble {
     if (!introScreen) return;
 
     // Sudah pernah tampil di sesi ini -> langsung skip, tidak ada flicker
-    if (sessionStorage.getItem('bite_intro_shown')) {
+    if (sessionStorage.getItem('intro_shown')) {
         introScreen.remove();
         document.body.classList.remove('intro-active');
         return;
@@ -85,18 +85,12 @@ class TextScramble {
 
     // Urutan teks: tiap item di-scramble dari teks sebelumnya.
     // Mudah dikustomisasi: ubah text / hold (ms jeda setelah teks terbentuk).
-    const START_TEXT = 'INITIALIZING SYSTEM...', hold = 50000;
+    const START_TEXT = 'INITIALIZING SYSTEM...';
     const sequence = [
-        { text: 'M4LW4R3 4N4LY1S'},
-        { text: 'N3TW0RK S3CUR1TY'},
-        { text: 'BUG HUNT1NG'},
-        { text: 'C4PTUR3 TH3 FL4G'},
-        { text: 'CYB3R SECUR1TY'},
-        { text: 'P3N3TRATI0N TEST1NG'},
-        { text: 'VULNERABILITY ASS3SM3NT'},
-        { text: 'LOADING PORTFOLIO'},
-        { text: 'WELCOME TO MY PORTFOLIO', hold: 900 },
-        { text: 'M4RKU5 K4P1T4N D3 0RN4Y', hold: 1100 }
+        { text: 'CYB3R SECUR1TY', hold: 150 },
+        { text: 'P3N3TRATI0N TEST1NG', hold: 200 },
+        { text: 'WELCOME TO MY PORTFOLIO', hold: 500 },
+        { text: 'M4RKU5 K4P1T4N D3 0RN4Y', hold: 700 }
     ];
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,7 +104,7 @@ class TextScramble {
         finished = true;
         timers.forEach(t => clearTimeout(t));
         fx.stop();
-        sessionStorage.setItem('bite_intro_shown', '1');
+        sessionStorage.setItem('intro_shown', '1');
         introScreen.classList.add('intro-hidden');
         document.body.classList.remove('intro-active');
         setTimeout(() => introScreen.remove(), 900);
@@ -138,6 +132,7 @@ class TextScramble {
         introText.textContent = sequence[sequence.length - 1].text;
         timers.push(setTimeout(finishIntro, 1200));
     } else {
+        timers.push(setTimeout(finishIntro, 3800));
         run();
     }
 
@@ -330,12 +325,11 @@ let lenis;
 if (typeof Lenis !== 'undefined') {
     lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), direction: 'vertical', smooth: true });
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-    }
+    } else requestAnimationFrame(raf);
 }
 
 // --- 2. GSAP ANIMATIONS ---
@@ -365,7 +359,7 @@ if (typeof gsap !== 'undefined') {
     }
 
     const ambientGlow = document.querySelector('.ambient-glow');
-    if(ambientGlow) {
+    if(ambientGlow && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
         window.addEventListener('mousemove', (e) => {
             const x = (e.clientX / window.innerWidth - 0.5) * 100;
             const y = (e.clientY / window.innerHeight - 0.5) * 100;
@@ -378,7 +372,9 @@ if (typeof gsap !== 'undefined') {
 const progressBar = document.getElementById('scrollProgress');
 const backToTopBtn = document.getElementById('backToTop');
 
-window.addEventListener('scroll', () => {
+let ticking = false;
+function onScroll() {
+    ticking = false;
     const scrollTotal = document.documentElement.scrollTop;
     const heightTotal = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     if (progressBar) progressBar.style.width = `${(scrollTotal / heightTotal) * 100}%`;
@@ -386,7 +382,8 @@ window.addEventListener('scroll', () => {
         if (scrollTotal > 300) backToTopBtn.classList.add('visible');
         else backToTopBtn.classList.remove('visible');
     }
-});
+}
+window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
 if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
@@ -509,10 +506,22 @@ function updateLocalTime() {
             hour12: false,
             hour: '2-digit',
             minute: '2-digit',
-            second: '2-digit'
+            second: '2-digit',
+            timeZone: 'Asia/Jakarta'
         });
-        timeDisplay.textContent = timeString;
+        const sec = document.createElement('span');
+        sec.textContent = timeString.slice(6);
+        timeDisplay.replaceChildren(timeString.slice(0, 5), sec);
     }
 }
 setInterval(updateLocalTime, 1000);
 updateLocalTime();
+document.querySelectorAll('.cert-filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.cert-filter').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.cert-card').forEach(c => c.classList.toggle('is-hidden', c.dataset.group !== btn.dataset.group));
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+}));
+
+// Animasi tech stack hanya berjalan saat terlihat
+const techSection = document.getElementById('tech');
+if (techSection) new IntersectionObserver(([e]) => techSection.classList.toggle('run', e.isIntersecting)).observe(techSection);
