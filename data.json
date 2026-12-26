@@ -85,25 +85,6 @@
       ]
     },
     {
-      "id": 12,
-      "title": "Vulnerability Assessment",
-      "category": "Cybersecurity",
-      "year": "2026",
-      "icon": "fa-magnifying-glass-chart",
-      "github_link": null,
-      "live_demo": null,
-      "description": "University final project (team of 3): black-box vulnerability assessment of a cloud-hosted web application using NIST SP 800-30.",
-      "details": "Final project for the System Vulnerability Assessment course, completed in a team of three. Performed a non-destructive black-box assessment of a web application hosted on Azure App Service. OWASP ZAP reported 19 alerts at Low and Medium risk, mostly security misconfigurations. Risks were rated using NIST SP 800-30 with mitigation recommendations.",
-      "tech": [
-        "WhatWeb",
-        "Nmap",
-        "Nikto",
-        "OWASP ZAP",
-        "SSL Server Test",
-        "NIST SP 800-30"
-      ]
-    },
-    {
       "id": 1,
       "title": "MotoGP Automation",
       "category": "Automation",
@@ -378,7 +359,7 @@
   ],
   "stats": [
     {
-      "value": 10,
+      "value": 9,
       "label": "Projects Delivered"
     },
     {
